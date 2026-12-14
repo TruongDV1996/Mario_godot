@@ -1,0 +1,8 @@
+# Local AI agent control rules (do not commit)
+.claude/settings.local.json
+.vscode/settings.json
+.github/copilot-instructions.md
+AGENTS.md
+.github/agents/*/
+.env.local
+.env

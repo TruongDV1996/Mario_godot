@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://bp04s5m8b8ig4"]
+
+[ext_resource type="Script" uid="uid://bjd6lj2y3a8se" path="res://scripts/GameManager.cs" id="1_gamemanager"]
+[ext_resource type="PackedScene" path="res://scenes/HUD.tscn" id="2_hud"]
+[ext_resource type="Script" path="res://scripts/AudioManager.cs" id="3_audio"]
+
+[node name="Main" type="Node2D" unique_id=963991948]
+script = ExtResource("1_gamemanager")
+
+[node name="HUD" parent="." unique_id=1194370683 instance=ExtResource("2_hud")]
+
+[node name="AudioManager" type="Node" parent="."]
+script = ExtResource("3_audio")

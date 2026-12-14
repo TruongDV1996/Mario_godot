@@ -1,0 +1,30 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/QuestionBlock.cs" id="1_qblock"]
+[ext_resource type="Texture2D" path="res://assets/sprites/question_block.png" id="2_tex"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_block"]
+size = Vector2(16, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bump"]
+size = Vector2(14, 4)
+
+[node name="QuestionBlock" type="StaticBody2D"]
+collision_layer = 1
+collision_mask = 0
+script = ExtResource("1_qblock")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_block")
+
+[node name="Visual" type="Sprite2D" parent="."]
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_tex")
+
+[node name="BumpDetector" type="Area2D" parent="."]
+position = Vector2(0, 9)
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BumpDetector"]
+shape = SubResource("RectangleShape2D_bump")

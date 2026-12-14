@@ -1,0 +1,286 @@
+[gd_scene format=3 uid="uid://1ayo2x8bv701"]
+
+[ext_resource type="PackedScene" path="res://scenes/Player.tscn" id="1_player"]
+[ext_resource type="Script" uid="uid://cuexbifpjudy2" path="res://scripts/KillZone.cs" id="2_killzone"]
+[ext_resource type="Script" uid="uid://c42w1crnrva48" path="res://scripts/GoalFlag.cs" id="3_goalflag"]
+[ext_resource type="PackedScene" path="res://scenes/EnemyGoomba.tscn" id="4_goomba"]
+[ext_resource type="PackedScene" path="res://scenes/Coin.tscn" id="5_coin"]
+[ext_resource type="PackedScene" path="res://scenes/QuestionBlock.tscn" id="6_qblock"]
+[ext_resource type="Script" uid="uid://dd0d7b8sdn2fu" path="res://scripts/visuals/CartoonBackdrop.cs" id="7_backdrop"]
+[ext_resource type="Texture2D" uid="uid://bo60638w4vajy" path="res://assets/tiles/ground.png" id="8_ground"]
+[ext_resource type="Texture2D" uid="uid://bus6bxxbsa1ca" path="res://assets/tiles/brick.png" id="9_brick"]
+[ext_resource type="Texture2D" uid="uid://b8xhpa36aj2gi" path="res://assets/tiles/pipe_short.png" id="10_pipe_short"]
+[ext_resource type="Texture2D" uid="uid://cwx2toxu5kt0f" path="res://assets/tiles/pipe_tall.png" id="11_pipe_tall"]
+[ext_resource type="Texture2D" uid="uid://ddv3a862xyxds" path="res://assets/scenery/tree.png" id="12_tree"]
+[ext_resource type="Texture2D" uid="uid://dq7polk8iiwne" path="res://assets/scenery/bush.png" id="13_bush"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ground_1"]
+size = Vector2(320, 48)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ground_2"]
+size = Vector2(300, 48)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ground_3"]
+size = Vector2(460, 48)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_platform_small"]
+size = Vector2(80, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_platform_mid"]
+size = Vector2(112, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_pipe_short"]
+size = Vector2(32, 48)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_pipe_tall"]
+size = Vector2(32, 84)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_killzone"]
+size = Vector2(2800, 64)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_goal"]
+size = Vector2(16, 160)
+
+[node name="Level3" type="Node2D" unique_id=2033818586]
+
+[node name="Backdrop" type="Node2D" parent="." unique_id=1996188710]
+script = ExtResource("7_backdrop")
+Theme = 2
+
+[node name="Scenery" type="Node2D" parent="." unique_id=1471485023]
+z_index = -2
+
+[node name="Tree1" type="Sprite2D" parent="Scenery" unique_id=269038285]
+position = Vector2(90, 248)
+texture = ExtResource("12_tree")
+
+[node name="Tree2" type="Sprite2D" parent="Scenery" unique_id=478161743]
+position = Vector2(770, 248)
+texture = ExtResource("12_tree")
+
+[node name="Tree3" type="Sprite2D" parent="Scenery" unique_id=1160123520]
+position = Vector2(1440, 248)
+texture = ExtResource("12_tree")
+
+[node name="Bush1" type="Sprite2D" parent="Scenery" unique_id=1955002351]
+position = Vector2(170, 296)
+texture = ExtResource("13_bush")
+
+[node name="Bush2" type="Sprite2D" parent="Scenery" unique_id=1674029098]
+position = Vector2(960, 296)
+texture = ExtResource("13_bush")
+
+[node name="Bush3" type="Sprite2D" parent="Scenery" unique_id=2132461356]
+position = Vector2(1700, 296)
+texture = ExtResource("13_bush")
+
+[node name="Geometry" type="Node2D" parent="." unique_id=902509695]
+
+[node name="Ground1" type="StaticBody2D" parent="Geometry" unique_id=166915123]
+position = Vector2(160, 336)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Geometry/Ground1" unique_id=374693771]
+shape = SubResource("RectangleShape2D_ground_1")
+
+[node name="Visual" type="Sprite2D" parent="Geometry/Ground1" unique_id=722825161]
+texture_repeat = 2
+texture = ExtResource("8_ground")
+region_enabled = true
+region_rect = Rect2(0, 0, 320, 48)
+
+[node name="Ground2" type="StaticBody2D" parent="Geometry" unique_id=2008838048]
+position = Vector2(880, 336)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Geometry/Ground2" unique_id=947481251]
+shape = SubResource("RectangleShape2D_ground_2")
+
+[node name="Visual" type="Sprite2D" parent="Geometry/Ground2" unique_id=661528066]
+texture_repeat = 2
+texture = ExtResource("8_ground")
+region_enabled = true
+region_rect = Rect2(0, 0, 300, 48)
+
+[node name="Ground3" type="StaticBody2D" parent="Geometry" unique_id=371007189]
+position = Vector2(1620, 336)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Geometry/Ground3" unique_id=934346774]
+shape = SubResource("RectangleShape2D_ground_3")
+
+[node name="Visual" type="Sprite2D" parent="Geometry/Ground3" unique_id=610782974]
+texture_repeat = 2
+texture = ExtResource("8_ground")
+region_enabled = true
+region_rect = Rect2(0, 0, 460, 48)
+
+[node name="Platform1" type="StaticBody2D" parent="Geometry" unique_id=2057036361]
+position = Vector2(390, 270)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Geometry/Platform1" unique_id=422177835]
+shape = SubResource("RectangleShape2D_platform_small")
+
+[node name="Visual" type="Sprite2D" parent="Geometry/Platform1" unique_id=681727762]
+texture_repeat = 2
+texture = ExtResource("9_brick")
+region_enabled = true
+region_rect = Rect2(0, 0, 80, 16)
+
+[node name="Platform2" type="StaticBody2D" parent="Geometry" unique_id=1237633650]
+position = Vector2(530, 225)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Geometry/Platform2" unique_id=296349867]
+shape = SubResource("RectangleShape2D_platform_small")
+
+[node name="Visual" type="Sprite2D" parent="Geometry/Platform2" unique_id=52314701]
+texture_repeat = 2
+texture = ExtResource("9_brick")
+region_enabled = true
+region_rect = Rect2(0, 0, 80, 16)
+
+[node name="Platform3" type="StaticBody2D" parent="Geometry" unique_id=635154683]
+position = Vector2(670, 260)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Geometry/Platform3" unique_id=945368336]
+shape = SubResource("RectangleShape2D_platform_small")
+
+[node name="Visual" type="Sprite2D" parent="Geometry/Platform3" unique_id=1550577806]
+texture_repeat = 2
+texture = ExtResource("9_brick")
+region_enabled = true
+region_rect = Rect2(0, 0, 80, 16)
+
+[node name="Platform4" type="StaticBody2D" parent="Geometry" unique_id=1012330805]
+position = Vector2(1140, 260)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Geometry/Platform4" unique_id=293592733]
+shape = SubResource("RectangleShape2D_platform_mid")
+
+[node name="Visual" type="Sprite2D" parent="Geometry/Platform4" unique_id=257719374]
+texture_repeat = 2
+texture = ExtResource("9_brick")
+region_enabled = true
+region_rect = Rect2(0, 0, 112, 16)
+
+[node name="Platform5" type="StaticBody2D" parent="Geometry" unique_id=981942685]
+position = Vector2(1300, 210)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Geometry/Platform5" unique_id=1013564322]
+shape = SubResource("RectangleShape2D_platform_small")
+
+[node name="Visual" type="Sprite2D" parent="Geometry/Platform5" unique_id=651367247]
+texture_repeat = 2
+texture = ExtResource("9_brick")
+region_enabled = true
+region_rect = Rect2(0, 0, 80, 16)
+
+[node name="Pipe1" type="StaticBody2D" parent="Geometry" unique_id=1915562281]
+position = Vector2(260, 288)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Geometry/Pipe1" unique_id=1089869632]
+shape = SubResource("RectangleShape2D_pipe_short")
+
+[node name="Visual" type="Sprite2D" parent="Geometry/Pipe1" unique_id=1665800608]
+texture = ExtResource("10_pipe_short")
+
+[node name="Pipe2" type="StaticBody2D" parent="Geometry" unique_id=355446922]
+position = Vector2(880, 270)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Geometry/Pipe2" unique_id=1407448176]
+shape = SubResource("RectangleShape2D_pipe_tall")
+
+[node name="Visual" type="Sprite2D" parent="Geometry/Pipe2" unique_id=1053940929]
+texture = ExtResource("11_pipe_tall")
+
+[node name="Pipe3" type="StaticBody2D" parent="Geometry" unique_id=30957925]
+position = Vector2(1520, 288)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Geometry/Pipe3" unique_id=282241633]
+shape = SubResource("RectangleShape2D_pipe_short")
+
+[node name="Visual" type="Sprite2D" parent="Geometry/Pipe3" unique_id=1195529152]
+texture = ExtResource("10_pipe_short")
+
+[node name="KillZone" type="Area2D" parent="." unique_id=169698142]
+position = Vector2(950, 420)
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("2_killzone")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="KillZone" unique_id=475904827]
+shape = SubResource("RectangleShape2D_killzone")
+
+[node name="GoalFlag" type="Area2D" parent="." unique_id=817842546]
+position = Vector2(1790, 232)
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("3_goalflag")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="GoalFlag" unique_id=455981895]
+shape = SubResource("RectangleShape2D_goal")
+
+[node name="Pole" type="ColorRect" parent="GoalFlag" unique_id=1371064922]
+offset_left = -2.0
+offset_top = -80.0
+offset_right = 2.0
+offset_bottom = 80.0
+color = Color(0.92, 0.92, 0.92, 1)
+
+[node name="Flag" type="ColorRect" parent="GoalFlag" unique_id=22976803]
+offset_left = 2.0
+offset_top = -76.0
+offset_right = 26.0
+offset_bottom = -56.0
+color = Color(0.95, 0.2, 0.2, 1)
+
+[node name="PlayerSpawn" type="Marker2D" parent="." unique_id=826706821]
+position = Vector2(64, 290)
+
+[node name="Player" parent="." unique_id=1016437478 instance=ExtResource("1_player")]
+position = Vector2(64, 290)
+
+[node name="QuestionBlocks" type="Node2D" parent="." unique_id=1944600329]
+
+[node name="QuestionBlock1" parent="QuestionBlocks" unique_id=1142575934 instance=ExtResource("6_qblock")]
+position = Vector2(150, 244)
+
+[node name="QuestionBlock2" parent="QuestionBlocks" unique_id=314971958 instance=ExtResource("6_qblock")]
+position = Vector2(530, 155)
+
+[node name="QuestionBlock3" parent="QuestionBlocks" unique_id=591293948 instance=ExtResource("6_qblock")]
+position = Vector2(1140, 185)
+
+[node name="Coins" type="Node2D" parent="." unique_id=1343182629]
+
+[node name="Coin1" parent="Coins" unique_id=3041294 instance=ExtResource("5_coin")]
+position = Vector2(390, 242)
+
+[node name="Coin2" parent="Coins" unique_id=423973989 instance=ExtResource("5_coin")]
+position = Vector2(518, 197)
+
+[node name="Coin3" parent="Coins" unique_id=2056964953 instance=ExtResource("5_coin")]
+position = Vector2(542, 197)
+
+[node name="Coin4" parent="Coins" unique_id=1974414758 instance=ExtResource("5_coin")]
+position = Vector2(670, 232)
+
+[node name="Coin5" parent="Coins" unique_id=1600393847 instance=ExtResource("5_coin")]
+position = Vector2(1288, 182)
+
+[node name="Coin6" parent="Coins" unique_id=16358542 instance=ExtResource("5_coin")]
+position = Vector2(1312, 182)
+
+[node name="Enemies" type="Node2D" parent="." unique_id=497218842]
+
+[node name="Goomba1" parent="Enemies" unique_id=91939674 instance=ExtResource("4_goomba")]
+position = Vector2(190, 304)
+
+[node name="Goomba2" parent="Enemies" unique_id=252973019 instance=ExtResource("4_goomba")]
+position = Vector2(800, 304)
+
+[node name="Goomba3" parent="Enemies" unique_id=116400436 instance=ExtResource("4_goomba")]
+position = Vector2(960, 304)
+
+[node name="Goomba4" parent="Enemies" unique_id=2095426986 instance=ExtResource("4_goomba")]
+position = Vector2(1140, 240)
+
+[node name="Goomba5" parent="Enemies" unique_id=764353453 instance=ExtResource("4_goomba")]
+position = Vector2(1630, 304)

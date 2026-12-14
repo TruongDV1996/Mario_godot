@@ -1,0 +1,17 @@
+c:\Users\NTQ\Desktop\GAME\.godot\mono\temp\bin\Debug\MarioGame.deps.json
+c:\Users\NTQ\Desktop\GAME\.godot\mono\temp\bin\Debug\MarioGame.runtimeconfig.json
+c:\Users\NTQ\Desktop\GAME\.godot\mono\temp\bin\Debug\MarioGame.dll
+c:\Users\NTQ\Desktop\GAME\.godot\mono\temp\bin\Debug\MarioGame.pdb
+c:\Users\NTQ\Desktop\GAME\.godot\mono\temp\bin\Debug\GodotSharp.dll
+c:\Users\NTQ\Desktop\GAME\.godot\mono\temp\bin\Debug\GodotSharpEditor.dll
+c:\Users\NTQ\Desktop\GAME\.godot\mono\temp\obj\Debug\MarioGame.csproj.AssemblyReference.cache
+c:\Users\NTQ\Desktop\GAME\.godot\mono\temp\obj\Debug\MarioGame.GeneratedMSBuildEditorConfig.editorconfig
+c:\Users\NTQ\Desktop\GAME\.godot\mono\temp\obj\Debug\MarioGame.AssemblyInfoInputs.cache
+c:\Users\NTQ\Desktop\GAME\.godot\mono\temp\obj\Debug\MarioGame.AssemblyInfo.cs
+c:\Users\NTQ\Desktop\GAME\.godot\mono\temp\obj\Debug\MarioGame.csproj.CoreCompileInputs.cache
+c:\Users\NTQ\Desktop\GAME\.godot\mono\temp\obj\Debug\MarioGame.csproj.Up2Date
+c:\Users\NTQ\Desktop\GAME\.godot\mono\temp\obj\Debug\MarioGame.dll
+c:\Users\NTQ\Desktop\GAME\.godot\mono\temp\obj\Debug\refint\MarioGame.dll
+c:\Users\NTQ\Desktop\GAME\.godot\mono\temp\obj\Debug\MarioGame.pdb
+c:\Users\NTQ\Desktop\GAME\.godot\mono\temp\obj\Debug\MarioGame.genruntimeconfig.cache
+c:\Users\NTQ\Desktop\GAME\.godot\mono\temp\obj\Debug\ref\MarioGame.dll

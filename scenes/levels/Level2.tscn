@@ -1,0 +1,272 @@
+[gd_scene load_steps=23 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/Player.tscn" id="1_player"]
+[ext_resource type="Script" path="res://scripts/KillZone.cs" id="2_killzone"]
+[ext_resource type="Script" path="res://scripts/GoalFlag.cs" id="3_goalflag"]
+[ext_resource type="PackedScene" path="res://scenes/EnemyGoomba.tscn" id="4_goomba"]
+[ext_resource type="PackedScene" path="res://scenes/Coin.tscn" id="5_coin"]
+[ext_resource type="PackedScene" path="res://scenes/QuestionBlock.tscn" id="6_qblock"]
+[ext_resource type="Script" path="res://scripts/visuals/CartoonBackdrop.cs" id="7_backdrop"]
+[ext_resource type="Texture2D" path="res://assets/tiles/ground.png" id="8_ground"]
+[ext_resource type="Texture2D" path="res://assets/tiles/brick.png" id="9_brick"]
+[ext_resource type="Texture2D" path="res://assets/tiles/pipe_short.png" id="10_pipe_short"]
+[ext_resource type="Texture2D" path="res://assets/tiles/pipe_tall.png" id="11_pipe_tall"]
+[ext_resource type="Texture2D" path="res://assets/scenery/tree.png" id="12_tree"]
+[ext_resource type="Texture2D" path="res://assets/scenery/bush.png" id="13_bush"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ground_1"]
+size = Vector2(400, 48)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ground_2"]
+size = Vector2(360, 48)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ground_3"]
+size = Vector2(460, 48)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_platform_small"]
+size = Vector2(88, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_platform_mid"]
+size = Vector2(128, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_pipe_short"]
+size = Vector2(32, 48)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_pipe_tall"]
+size = Vector2(32, 80)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_killzone"]
+size = Vector2(2600, 64)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_goal"]
+size = Vector2(16, 160)
+
+[node name="Level2" type="Node2D"]
+
+[node name="Backdrop" type="Node2D" parent="."]
+script = ExtResource("7_backdrop")
+Theme = 1
+
+[node name="Scenery" type="Node2D" parent="."]
+z_index = -2
+
+[node name="Tree1" type="Sprite2D" parent="Scenery"]
+position = Vector2(110, 248)
+texture = ExtResource("12_tree")
+
+[node name="Tree2" type="Sprite2D" parent="Scenery"]
+position = Vector2(700, 248)
+texture = ExtResource("12_tree")
+
+[node name="Tree3" type="Sprite2D" parent="Scenery"]
+position = Vector2(1320, 248)
+texture = ExtResource("12_tree")
+
+[node name="Bush1" type="Sprite2D" parent="Scenery"]
+position = Vector2(210, 296)
+texture = ExtResource("13_bush")
+
+[node name="Bush2" type="Sprite2D" parent="Scenery"]
+position = Vector2(780, 296)
+texture = ExtResource("13_bush")
+
+[node name="Bush3" type="Sprite2D" parent="Scenery"]
+position = Vector2(1510, 296)
+texture = ExtResource("13_bush")
+
+[node name="Geometry" type="Node2D" parent="."]
+
+[node name="Ground1" type="StaticBody2D" parent="Geometry"]
+position = Vector2(200, 336)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Geometry/Ground1"]
+shape = SubResource("RectangleShape2D_ground_1")
+
+[node name="Visual" type="Sprite2D" parent="Geometry/Ground1"]
+modulate = Color(0.65, 0.72, 0.92, 1)
+texture_repeat = 2
+texture = ExtResource("8_ground")
+region_enabled = true
+region_rect = Rect2(0, 0, 400, 48)
+
+[node name="Ground2" type="StaticBody2D" parent="Geometry"]
+position = Vector2(740, 336)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Geometry/Ground2"]
+shape = SubResource("RectangleShape2D_ground_2")
+
+[node name="Visual" type="Sprite2D" parent="Geometry/Ground2"]
+modulate = Color(0.65, 0.72, 0.92, 1)
+texture_repeat = 2
+texture = ExtResource("8_ground")
+region_enabled = true
+region_rect = Rect2(0, 0, 360, 48)
+
+[node name="Ground3" type="StaticBody2D" parent="Geometry"]
+position = Vector2(1460, 336)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Geometry/Ground3"]
+shape = SubResource("RectangleShape2D_ground_3")
+
+[node name="Visual" type="Sprite2D" parent="Geometry/Ground3"]
+modulate = Color(0.65, 0.72, 0.92, 1)
+texture_repeat = 2
+texture = ExtResource("8_ground")
+region_enabled = true
+region_rect = Rect2(0, 0, 460, 48)
+
+[node name="Platform1" type="StaticBody2D" parent="Geometry"]
+position = Vector2(280, 240)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Geometry/Platform1"]
+shape = SubResource("RectangleShape2D_platform_small")
+
+[node name="Visual" type="Sprite2D" parent="Geometry/Platform1"]
+modulate = Color(0.65, 0.72, 0.92, 1)
+texture_repeat = 2
+texture = ExtResource("9_brick")
+region_enabled = true
+region_rect = Rect2(0, 0, 88, 16)
+
+[node name="Platform2" type="StaticBody2D" parent="Geometry"]
+position = Vector2(480, 260)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Geometry/Platform2"]
+shape = SubResource("RectangleShape2D_platform_small")
+
+[node name="Visual" type="Sprite2D" parent="Geometry/Platform2"]
+modulate = Color(0.65, 0.72, 0.92, 1)
+texture_repeat = 2
+texture = ExtResource("9_brick")
+region_enabled = true
+region_rect = Rect2(0, 0, 88, 16)
+
+[node name="Platform3" type="StaticBody2D" parent="Geometry"]
+position = Vector2(1010, 250)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Geometry/Platform3"]
+shape = SubResource("RectangleShape2D_platform_mid")
+
+[node name="Visual" type="Sprite2D" parent="Geometry/Platform3"]
+modulate = Color(0.65, 0.72, 0.92, 1)
+texture_repeat = 2
+texture = ExtResource("9_brick")
+region_enabled = true
+region_rect = Rect2(0, 0, 128, 16)
+
+[node name="Platform4" type="StaticBody2D" parent="Geometry"]
+position = Vector2(1160, 195)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Geometry/Platform4"]
+shape = SubResource("RectangleShape2D_platform_small")
+
+[node name="Visual" type="Sprite2D" parent="Geometry/Platform4"]
+modulate = Color(0.65, 0.72, 0.92, 1)
+texture_repeat = 2
+texture = ExtResource("9_brick")
+region_enabled = true
+region_rect = Rect2(0, 0, 88, 16)
+
+[node name="Pipe1" type="StaticBody2D" parent="Geometry"]
+position = Vector2(640, 288)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Geometry/Pipe1"]
+shape = SubResource("RectangleShape2D_pipe_short")
+
+[node name="Visual" type="Sprite2D" parent="Geometry/Pipe1"]
+texture = ExtResource("10_pipe_short")
+
+[node name="Pipe2" type="StaticBody2D" parent="Geometry"]
+position = Vector2(850, 272)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Geometry/Pipe2"]
+shape = SubResource("RectangleShape2D_pipe_tall")
+
+[node name="Visual" type="Sprite2D" parent="Geometry/Pipe2"]
+texture = ExtResource("11_pipe_tall")
+
+[node name="KillZone" type="Area2D" parent="."]
+position = Vector2(850, 420)
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("2_killzone")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="KillZone"]
+shape = SubResource("RectangleShape2D_killzone")
+
+[node name="GoalFlag" type="Area2D" parent="."]
+position = Vector2(1630, 232)
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("3_goalflag")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="GoalFlag"]
+shape = SubResource("RectangleShape2D_goal")
+
+[node name="Pole" type="ColorRect" parent="GoalFlag"]
+offset_left = -2.0
+offset_top = -80.0
+offset_right = 2.0
+offset_bottom = 80.0
+color = Color(0.92, 0.92, 0.92, 1)
+
+[node name="Flag" type="ColorRect" parent="GoalFlag"]
+offset_left = 2.0
+offset_top = -76.0
+offset_right = 26.0
+offset_bottom = -56.0
+color = Color(0.95, 0.2, 0.2, 1)
+
+[node name="PlayerSpawn" type="Marker2D" parent="."]
+position = Vector2(64, 290)
+
+[node name="Player" parent="." instance=ExtResource("1_player")]
+position = Vector2(64, 290)
+
+[node name="QuestionBlocks" type="Node2D" parent="."]
+
+[node name="QuestionBlock1" parent="QuestionBlocks" instance=ExtResource("6_qblock")]
+position = Vector2(180, 235)
+
+[node name="QuestionBlock2" parent="QuestionBlocks" instance=ExtResource("6_qblock")]
+position = Vector2(745, 220)
+
+[node name="QuestionBlock3" parent="QuestionBlocks" instance=ExtResource("6_qblock")]
+position = Vector2(1010, 180)
+
+[node name="QuestionBlock4" parent="QuestionBlocks" instance=ExtResource("6_qblock")]
+position = Vector2(1380, 235)
+
+[node name="Coins" type="Node2D" parent="."]
+
+[node name="Coin1" parent="Coins" instance=ExtResource("5_coin")]
+position = Vector2(260, 212)
+
+[node name="Coin2" parent="Coins" instance=ExtResource("5_coin")]
+position = Vector2(284, 212)
+
+[node name="Coin3" parent="Coins" instance=ExtResource("5_coin")]
+position = Vector2(480, 232)
+
+[node name="Coin4" parent="Coins" instance=ExtResource("5_coin")]
+position = Vector2(1148, 167)
+
+[node name="Coin5" parent="Coins" instance=ExtResource("5_coin")]
+position = Vector2(1172, 167)
+
+[node name="Coin6" parent="Coins" instance=ExtResource("5_coin")]
+position = Vector2(1460, 285)
+
+[node name="Enemies" type="Node2D" parent="."]
+
+[node name="Goomba1" parent="Enemies" instance=ExtResource("4_goomba")]
+position = Vector2(310, 304)
+
+[node name="Goomba2" parent="Enemies" instance=ExtResource("4_goomba")]
+position = Vector2(740, 304)
+
+[node name="Goomba3" parent="Enemies" instance=ExtResource("4_goomba")]
+position = Vector2(1010, 230)
+
+[node name="Goomba4" parent="Enemies" instance=ExtResource("4_goomba")]
+position = Vector2(1420, 304)
